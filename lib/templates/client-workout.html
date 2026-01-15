@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Workout</title>
+  <style>
+      table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-bottom: 20px;
+      }
+
+      th, td {
+          border: 1px solid #ddd;
+          padding: 8px;
+      }
+
+      th {
+          background-color: #f2f2f2;
+          text-align: left;
+      }
+  </style>
+</head>
+<body>
+<h1>Workout</h1>
+
+{{#each exerciseDays}}
+
+<h2>Day {{this.day}}</h2>
+
+<table>
+  <thead>
+  <tr>
+    <th>Exercise</th>
+    <th>Sets</th>
+    <th>Reps</th>
+    <th>Rest</th>
+  </tr>
+  </thead>
+  <tbody>
+  {{#each this.exercises}}
+  <tr>
+    <td>{{this.exercise}}</td>
+    <td>{{this.sets}}</td>
+    <td>{{this.reps}}</td>
+    <td>{{this.rest}}</td>
+  </tr>
+  {{/each}}
+  </tbody>
+</table>
+
+{{/each}}
+
+
+</body>
+</html>

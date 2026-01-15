@@ -1,0 +1,266 @@
+ur,Carbs (g),Protein (g),Fats (g),Calories (kcal),Meal Id
+confectionaries,,,,,
+"Cocoa powder, sweetened",86,3.3,3.5,388.7,1
+"Cocoa powder, unsweetened",21,19,13,277,2
+dark chocolate 70-85% cacao,35,8,42,550,3
+Chocolate Chips,50,4.5,27,461,4
+sugar free chocolate chips,5,6,30,314,5
+Milk chocolate,61,5,31,543,6
+White Chocolate,59,6,30.5,534.5,7
+Toblerone,60,7,28.5,524.5,8
+Mars Bar,68,4,17.4,444.6,9
+Snickers Bar,57,10,24.9,492.1,10
+Cadbury Dairy Milk chocoalte,57,8,30.5,534.5,11
+Marshmallows,81.5,0.8,0,329.2,12
+dried fruits,,,,,
+Dried dates,67,2.5,0.4,281.6,13
+"dried mango, unsweetened",76,1.5,2,328,14
+Raisins,79.2,3.1,0.5,333.7,15
+spreads,,,,,
+Peanut butter,20,25,50,630,16
+coconut butter,7,6,64,628,17
+butter,,,81,729,18
+magarine,,,78,702,19
+nutella spread,12,8,17,233,20
+jam,65,,,260,21
+cheese spread,3,7,29,301,22
+nuts and seeds,,,,,
+Cashew Nuts,30,18,43,579,23
+Peanuts,20,25,50,630,24
+Coconut (dried),24,7,65,709,25
+Coconut (grated),15,3.3,34.7,385.5,26
+Sesame Seeds,23,17,50,610,27
+Pumpkin Seeds,54,18,19,459,28
+Sunflower Seeds,20,20,52,628,29
+Chia Seeds,42,16,31,511,30
+Flaxseeds,29,18,42,566,31
+Almonds,22,21,50,622,32
+Fruits,,,,,
+Medjool dates,69,1.8,0.2,285,33
+Watermelon,7.6,0.6,0.2,34.6,34
+Papaya,11.4,0.5,0.3,50.3,35
+Banana,23,1,0.3,98.7,36
+Mango,15,0.8,0.4,66.8,37
+Pineapple,13,0.5,0.1,54.9,38
+Guava,14,2.6,1,75.4,39
+Jackfruit,23,1.7,0.3,101.5,40
+Rambutan,21,0.9,0.2,89.4,41
+Durian,27,1.5,5.3,161.7,42
+Mangosteen,16,0.4,0.6,71,43
+Avocado,10,2,15,183,44
+Soursop,17,1,0.3,74.7,45
+Wood Apple,17,7.2,3.7,130.1,46
+Starfruit (Carambola),7,1,0.3,34.7,47
+Pomegranate,19,1.7,1.2,93.6,48
+Tamarind,55,2.8,0.6,236.6,49
+Orange,12,0.9,0.1,52.5,50
+Prunes,63,2,0.4,263.6,51
+Meats,,,,,
+Chicken (breast),0,30,4,156,52
+Chicken (thigh),0,24,9.2,178.8,53
+Chicken Drumstick,0,18,9,153,54
+Chicken Wing,0,20,16,224,55
+Beef (lean),0,26,10,194,56
+Beef (fatty),0,25,20,280,57
+Pork (lean),0,27,4,144,58
+Pork (fatty),0,21,22,282,59
+Mutton,0,26,17,257,60
+Rice & Cereals,,,,,
+"Rice (white, raw)",79,7.1,0.7,350.7,61
+"Rice (brown, raw)",76.2,7.5,2.7,359.1,62
+"Wheat (whole, raw)",71.2,13.7,2.5,362.1,63
+Oats (raw),66.3,16.9,6.9,394.9,64
+Corn (raw),74.3,9.4,4.7,377.1,65
+Barley (raw),73.5,9.9,1.2,344.4,66
+Quinoa (raw),64.2,14.1,6.1,368.1,67
+"Rice (white, cooked)",28.2,2.7,0.3,130,68
+"Rice (brown, cooked)",25.6,2.6,0.9,123,69
+"Wheat (whole, cooked)",21.5,4,0.5,111,70
+Oats (cooked),11.6,2.4,1.5,71,71
+Corn (cooked),21,3.4,1.5,99,72
+Barley (cooked),22.9,2.3,0.4,123,73
+Quinoa (cooked),21.3,4.1,1.9,120,74
+Samaposha,70,19,7,419,75
+,,,,,
+Eggs,,,,,
+Whole Egg (boiled),1.1,12.6,9.5,140.3,76
+Whole Egg (fried),1.2,13.6,14.8,192.4,77
+Egg White (boiled),0.7,11,0.2,48.6,78
+Egg Yolk (boiled),3.6,15.9,27,321,79
+ice creams & yoghurts,,,,,
+Vanilla Ice Cream,23,3,11,203,80
+Chocolate Ice Cream,25,4,12,224,81
+Strawberry Ice Cream,24,3,11,207,82
+Mango Ice Cream,23,3,11,203,83
+Plain Yogurt (whole milk),4.7,3,3.3,60.5,84
+Plain Yogurt (low-fat),7,4,1,53,85
+Greek Yogurt (whole milk),3.6,9,4,86.4,86
+Greek Yogurt (low-fat),4,10,0.4,59.6,87
+Flavored Yogurt,14,3,3,95,88
+Curd (Buffalo Curd),4.1,3.7,6.5,89.7,89
+cheese,,,,,
+Cheddar Cheese,1,25,33,401,90
+Paneer,3.4,18.3,20.8,274,91
+Mozzarella Cheese,2,22,22,294,92
+Parmesan Cheese,3,36,25,381,93
+Swiss Cheese,4,27,28,376,94
+Feta Cheese,4,14,21,261,95
+Gouda Cheese,2,25,27,351,96
+Cottage Cheese,3,11,4,92,97
+Cream Cheese,4,6,34,346,98
+,,,,,
+Milk,,,,,
+Whole Milk,5,3,3,59,99
+2% Milk (Reduced Fat),5,3,2,50,100
+1% Milk (Low Fat),5,3,1,41,101
+Skim Milk (Non-Fat),5,3,0.1,32.9,102
+Soy Milk,3,3.3,1.8,41.4,103
+Almond Milk,0.3,0.6,1.2,14.4,104
+Coconut Milk,2.9,2.3,24,236.8,105
+Oat Milk,7,1,1.5,45.5,106
+Goat Milk,4.5,3.6,3.6,64.8,107
+Condensed milk,54,8,9,329,108
+,,,,,
+Bread and buns,,,,,
+White Bread,49,9,3.2,260.8,
+Whole Wheat Bread,42,13,2.5,242.5,
+Hamburger Bun,49,9,3.5,263.5,
+Hot Dog Bun,47,8,3,247,
+,,,,,
+Fish,,,,,
+Tuna,0,28,1,121,
+Mackerel,0,19,13,193,
+Sardines,0,25,11,199,
+Prawns/Shrimp,0,24,0.3,98.7,
+Crab,0,19,1.5,89.5,
+Cuttlefish,1.5,16,1.5,83.5,
+Barramundi (Modha),0,20,4,116,
+Seer Fish (Thora),0,20,3,107,
+Trevally (Paraw),0,20,6,134,
+Sprats,,15,4.5,100.5,
+,,,,,
+,,,,,
+Legumes and peas,,,,,
+Lentils / dhal,60,25.8,1.1,353.1,
+Mung Beans,62,23.9,1.2,354.4,
+Black Gram,60,25.2,1.6,355.2,
+Chickpeas,60,19.3,6,371.2,
+Cowpeas,63,24.4,1.8,365.8,
+Green peas,62,23.9,1.2,354.4,
+Lentils / dhal (cooked),20.1,7.6,0.2,112.6,
+Mung Beans (cooked),19.2,7,0.4,108.4,
+Black Gram (cooked),18.2,8,0.6,110.2,
+Chickpeas (cooked),27.4,8.9,2.6,168.6,
+Cowpeas (cooked),21.5,8.3,0.8,126.4,
+Green peas (cooked),19.2,7,0.4,108.4,
+,,,,,
+Vegetables,,,,,
+Gotu Kola,3.7,2,0.4,26.4,
+Mukunuwenna,3.7,2,0.4,26.4,
+Kankun,3.6,2.6,0.2,26.6,
+Snake Gourd (pathola),2.9,0.6,0.2,15.8,
+Bitter Gourd (karavila),4.3,1,0.2,23,
+Drumsticks,8.5,2.3,0.2,45,
+Ash Plantain (Alu kehel),31.9,2.3,0.3,139.5,
+Winged Beans (dambala),2.2,6.8,0.2,37.8,
+Brinjals/Eggplants,6,1,0.2,29.8,
+Pumpkin,7,1,0.1,32.9,
+Breadfruit (dhel),27.1,1.1,0.2,114.6,
+Carrot,9.6,0.9,0.2,43.8,
+Beetroot,9.6,1.6,0.2,46.6,
+Cabbage,5.8,1.3,0.1,29.3,
+Capsicum (Bell Pepper),6,1,0.2,29.8,
+Tomato,3.9,0.9,0.2,21,
+Onion,9.3,1.1,0.1,42.5,
+Garlic,28,6.4,0.5,142.1,
+Green Beans,6.9,1.8,0.2,36.6,
+Radish,3.4,0.7,0.1,17.3,
+Cauliflower,4.9,1.9,0.3,29.9,
+broccoli,7,2,0.4,39.6,
+,,,,,
+Potatoes,,,,,
+White Potato,18,2,0.1,80.9,
+Sweet Potato,20,2,0.1,88.9,
+Yams,27,1.5,0.1,114.9,
+Purple Potato,17,2,0.1,76.9,
+Cassava,35,1.5,0.1,146.9,
+Lotus root (Nelum ala),17,2,0.1,76.9,
+Taro root (kiri ala),23,1.5,0.5,102.5,
+Herbs and spices,,,,,
+Cinnamon,75,4,1.2,326.8,
+Cloves,50,6,15,359,
+Cardamom,60,10.8,6.7,343.5,
+Curry Leaves,15,6.1,1,93.4,
+Pandan Leaves (Rampe),8,2,0.1,40.9,
+Ginger,18,1.8,0.8,86.4,
+Turmeric,60,9.7,3.3,308.5,
+Lemongrass,25,1.8,0.5,111.7,
+Garlic,33,6.4,0.5,162.1,
+Black Pepper,60,10.4,3.3,311.3,
+Mustard Seeds,28,26.1,36.2,542.2,
+Coriander Seeds,54,12.4,17.8,425.8,
+Cumin Seeds,44,17.8,22.3,447.9,
+Fenugreek Seeds,58,23,6.4,381.6,
+Fennel Seeds,52,15.8,14.9,405.3,
+,,,,,
+Flour,,,,,
+Wheat Flour (Whole),72.6,13.7,2,363.2,
+Wheat Flour (Refined),76.3,10.3,1,355.4,
+Rice Flour (general purpose),80.1,5.9,0.5,348.5,
+Chickpea Flour,57.8,22.4,6.7,381.1,
+Coconut Flour,64,18,14,454,
+Corn Flour,73,7,1.5,333.5,
+kurakkan,72.6,7.3,1.3,331.3,
+Tapioca Flour,88.7,0.4,0.2,358.2,
+Red Rice Flour,77,7.6,1.2,349.2,
+,,,,,
+Pastas,,,,,
+Spaghetti (cooked),30.9,5.8,0.9,154.9,
+Macaroni (cooked),28.7,5,0.9,142.9,
+Penne (cooked),31,6,1,157,
+Fettuccine (cooked),30.9,5.7,0.9,154.5,
+Fusilli (cooked),28.6,5.8,0.9,145.7,
+Rice Noodles (cooked),24.9,3.5,0.4,117.2,
+Egg Noodles (cooked),25.2,7.5,2.7,155.1,
+Whole Wheat Pasta (cooked),28.3,5.9,1,145.8,
+Vermicelli (cooked),26,4.3,0.5,125.7,
+,,,,,
+Spaghetti (raw),75,13,1.5,365.5,
+Macaroni (raw),75,13,1.5,365.5,
+Penne (raw),74.7,13.2,1.5,365.1,
+Fettuccine (raw),75,13,1.5,365.5,
+Fusilli (raw),75,13,1.5,365.5,
+Rice Noodles (raw),80.1,7,0.6,353.8,
+Egg Noodles (raw),71,14,4.5,380.5,
+Whole Wheat Pasta (raw),68,14,2.5,350.5,
+Vermicelli (raw),75.2,11,1.5,358.3,
+,,,,,
+Honeys and syrups,,,,,
+Honey,82,0.3,0,329.2,
+Golden Syrup,79,0.3,0,317.2,
+Palm Syrup (kithul pani),76,0.1,0,304.4,
+,,,,,
+Common sri lankan meals & dishes ( estimated as faaark ),,,,,
+Dhal Curry,17,6.5,4.9,138.1,
+Chicken Curry,3.2,26.3,10.4,211.6,
+Fish Curry,2.1,20.6,5.5,140.3,
+Beef Curry,2,26.3,15.6,253.6,
+Cuttlefish Curry,5.1,29.6,2.3,159.5,
+Fish Ambul Thiyal (Sour Fish Curry),3.5,23.8,7.4,175.8,
+Egg Curry,3.4,12.6,9.6,150.4,
+Jaffna Crab Curry,3.2,20.6,10.5,189.7,
+Plain Hopper,33,3,0.2,145.8,
+Egg Hopper,32,5,2,166,
+String Hopper,20,4,1,105,
+Roti (plain),50,8,6,286,
+Kottu Roti (with Chicken),25,12,15,283,
+Kottu roti (with egg only),25,8,10,222,
+Kottu roti (with vegetables only),25,3,8,184,
+Pol Sambol (Coconut Sambol),11,3,37,389,
+Lunu Miris (Chili Paste),14,2,8,136,
+Watalappam,28,4,14,254,
+Milk Toffee,70,5,12,408,
+"Milk tea ( 1 tblspoon milk powder, 1 teaspoon sugar )",10,3,3,79,
+"Milk tea ( 1 teaspoon milk powder, 1 teaspoon sugar )",7.5,1.5,1.5,49.5,
+"Milk tea ( 1 teaspoon milk powder, no sugar )",2.5,1.5,1.5,29.5,
+"Milk tea ( 1 tblspoon milk powder, no sugar )",5,3,3,59,

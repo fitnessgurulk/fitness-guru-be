@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Profile</title>
+  <style>
+      table {
+          width: 100%;
+          border-collapse: collapse;
+      }
+
+      th, td {
+          border: 1px solid black;
+          padding: 8px;
+          text-align: left;
+      }
+
+      th {
+          background-color: #f2f2f2;
+      }
+  </style>
+</head>
+<body>
+<h1>{{fullName}}'s Profile</h1>
+<table>
+  <tr>
+    <th>Name</th>
+    <th>{{fullName}}</th>
+  </tr>
+  <tr>
+    <td>Occupation</td>
+    <td>{{occupation}}</td>
+  </tr>
+  <tr>
+    <td>Age</td>
+    <td>{{age}}</td>
+  </tr>
+  <tr>
+    <td>Weight</td>
+    <td>{{weight}}</td>
+  </tr>
+  <tr>
+    <td>Height</td>
+    <td>{{height}}</td>
+  </tr>
+  <tr>
+    <td>Where do you workout?</td>
+    <td>{{workoutPlace}}</td>
+  </tr>
+  <tr>
+    <td>If home please mention your equipments</td>
+    <td>{{homeEquipments}}</td>
+  </tr>
+  <tr>
+    <td>Please upload images of your equipments</td>
+    <td>equipments</td>
+  </tr>
+  <tr>
+    <td>Any food allergies?</td>
+    <td>{{isAnyFoodAllergies}}</td>
+  </tr>
+  <tr>
+    <td>If yes please mention them</td>
+    <td>{{foodAllergies}}</td>
+  </tr>
+  <tr>
+    <td>Do you have any health issues or injuries?</td>
+    <td>{{isAnyInjuries}}</td>
+  </tr>
+  <tr>
+    <td>If yes please mention them</td>
+    <td>{{injuries}}</td>
+  </tr>
+  <tr>
+  <tr>
+    <td>How do you rank your activity level?</td>
+    <td>{{activityLevel}}</td>
+  </tr>
+  <tr>
+    <td>What is your goal?</td>
+    <td>{{goal}}</td>
+  </tr>
+  <tr>
+    <td>What is your budget per week for meal plan?</td>
+    <td>{{weeklyMealBudget}}</td>
+  </tr>
+  <tr>
+    <td>Do you use any supplements?</td>
+    <td>{{isUseAnySupplements}}</td>
+  </tr>
+  <tr>
+    <td>If yes please mention them</td>
+    <td>{{supplements}}</td>
+  </tr>
+  <tr>
+    <td>Please upload 4 images of your body in a clear background</td>
+    <td>body</td>
+  </tr>
+</table>
+</body>
+</html>

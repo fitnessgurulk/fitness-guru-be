@@ -1,0 +1,4457 @@
+{
+	"info": {
+		"_postman_id": "e126a966-fa4e-48dc-af05-a336d8127dac",
+		"name": "FG",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24347292"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "refresh",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{refresh_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/auth/refresh",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"auth",
+								"refresh"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Client",
+			"item": [
+				{
+					"name": "register [public]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"clientAccessToken\", responseJson.data.accessToken);\r",
+									"postman.setEnvironmentVariable(\"clientRefreshToken\", responseJson.data.refreshToken);\r",
+									"postman.setEnvironmentVariable(\"clientId\", responseJson.data.client._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\": \"client2\",\r\n    \"lastName\": \"1\",\r\n    \"email\": \"client2@gmail.com\",\r\n    \"password\": \"password\",\r\n    \"mobileNumber\": \"+94776361062\",\r\n    \"city\": \"Colombo\",\r\n    \"gender\": \"Male\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/client/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"client",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login [public]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"clientAccessToken\", responseJson.data.accessToken);\r",
+									"postman.setEnvironmentVariable(\"clientRefreshToken\", responseJson.data.refreshToken);\r",
+									"postman.setEnvironmentVariable(\"clientId\", responseJson.data.client._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"client1@gmail.com\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/client/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"client",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login [public] - HOST",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"clientAccessToken\", responseJson.data.accessToken);\r",
+									"postman.setEnvironmentVariable(\"clientRefreshToken\", responseJson.data.refreshToken);\r",
+									"postman.setEnvironmentVariable(\"clientId\", responseJson.data.client._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"client1@gmail.com\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/client/login",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"client",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get client profile [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/client/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"client",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get client by id [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/client/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"client",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get client by id [fitness-guru]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/client/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"client",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "add-info [client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"personalInfo\": {\r\n        \"age\": 28,\r\n        \"unit\": \"Metric\",\r\n        \"weight\": 64,\r\n        \"height\": 174\r\n    },\r\n    \"fitnessInfo\": {\r\n        \"activityLevel\": \"Light\",\r\n        \"goal\": \"FatLoss\",\r\n        \"expertiseLevel\": \"Intermediate\"\r\n    },\r\n    \"isInjured\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/client/add-info",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"client",
+								"add-info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "upload-profile-image[client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/client/upload-profile-image",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"client",
+								"upload-profile-image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "upload-profile-image[client] - STG",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/client/upload-profile-image",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"client",
+								"upload-profile-image"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Meal Plan",
+			"item": [
+				{
+					"name": "create [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"breakfast\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"lunch\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"dinner\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/meal-plan",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"66bc3205cdf663dbb7d52dda\",\r\n    \"breakfast\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"lunch\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"dinner\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/by-trainer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"by-trainer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create for external clients [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"66f432a46cec9d7d5e51f635\",\r\n    \"breakfast\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"lunch\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"dinner\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/by-trainer-for-external-clients",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"by-trainer-for-external-clients"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update for external clients [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"breakfast\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 10\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"lunch\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 10\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"dinner\": [\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"66dc26ba29d282a9f6a917e3\",\r\n            \"count\": 1\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/by-trainer-for-external-clients/66f432a46cec9d7d5e51f635",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"by-trainer-for-external-clients",
+								"66f432a46cec9d7d5e51f635"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create [fitness-guru]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{fitnessGuruAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"{{clientId}}\",\r\n    \"breakfast\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"lunch\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 1\r\n        }\r\n    ],\r\n    \"dinner\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 1\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 1\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/by-trainer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"by-trainer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"breakfast\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 2\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 2\r\n        }\r\n    ],\r\n    \"lunch\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 2\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 2\r\n        }\r\n    ],\r\n    \"dinner\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 2\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 2\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/{{mealPlanId}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"{{mealPlanId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"{{clientId}}\",\r\n    \"breakfast\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 2\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 2\r\n        }\r\n    ],\r\n    \"lunch\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 2\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 2\r\n        }\r\n    ],\r\n    \"dinner\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 2\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 2\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/by-trainer/{{mealPlanId}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"by-trainer",
+								"{{mealPlanId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update [fitness-guru]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{fitnessGuruAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"{{clientId}}\",\r\n    \"breakfast\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 2\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 2\r\n        }\r\n    ],\r\n    \"lunch\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 2\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 2\r\n        }\r\n    ],\r\n    \"dinner\": [\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000001\",\r\n            \"count\": 2\r\n        },\r\n        {\r\n            \"mealItemId\": \"65ceedf6c44ee037e1000002\",\r\n            \"count\": 2\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/by-trainer/{{mealPlanId}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"by-trainer",
+								"{{mealPlanId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all meal plans [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/meal-plan",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get client meal plan [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/by-trainer/66bc3205cdf663dbb7d52dda",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"by-trainer",
+								"66bc3205cdf663dbb7d52dda"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get client meal plan [fitness-guru]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{fitnessGuruAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/by-trainer/{{clientId}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"by-trainer",
+								"{{clientId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get external client meal plan [public]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/by-trainer-for-external-clients/66f432a46cec9d7d5e51f635",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"by-trainer-for-external-clients",
+								"66f432a46cec9d7d5e51f635"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all meal items [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/meal-items",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"meal-items"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all meal items [client] DEV",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/meal-plan/meal-items",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"meal-plan",
+								"meal-items"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "download-client-meal-plan [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"mealPlanId\": \"665c5a801847ab9de99f1bb8\",\r\n    \"clientId\": \"665c2cca2ae59f60ba669f60\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/meal-plan/download-client-meal-plan",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"meal-plan",
+								"download-client-meal-plan"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Trainer",
+			"item": [
+				{
+					"name": "register [public] DEV",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerAccessToken\", responseJson.data.accessToken);\r",
+									"postman.setEnvironmentVariable(\"trainerRefreshToken\", responseJson.data.refreshToken);\r",
+									"postman.setEnvironmentVariable(\"trainerId\", responseJson.data.trainer._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\": \"trainer1\",\r\n    \"lastName\": \"1\",\r\n    \"email\": \"trainer1@gmail.com\",\r\n    \"password\": \"password\",\r\n    \"mobileNumber\": \"+9477636106713\",\r\n    \"address\": \"Colombo\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/trainer/register",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"trainer",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login trainer [public] HOST",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerAccessToken\", responseJson.data.accessToken);\r",
+									"postman.setEnvironmentVariable(\"trainerRefreshToken\", responseJson.data.refreshToken);\r",
+									"postman.setEnvironmentVariable(\"trainerId\", responseJson.data.trainer._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"trainer1@gmail.com\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/trainer/login",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"trainer",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete-portfolios [trainer] HOST",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fileKey\":\"trainer-portfolios/66e0ab21ad3f22c8a46672c2/1726003428373-1722401954148.jpg\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/trainer/delete-portfolio",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"trainer",
+								"delete-portfolio"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "upload-portfolios [trainer] HOST",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "trainingFor",
+									"value": "MenAndWomen",
+									"type": "text"
+								},
+								{
+									"key": "yearsOfExperience",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/Users/ganesh/Downloads/download.jpeg"
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/Users/ganesh/Downloads/download.jpeg"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/trainer/upload-portfolios",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"trainer",
+								"upload-portfolios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "register [public]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerAccessToken\", responseJson.data.accessToken);\r",
+									"postman.setEnvironmentVariable(\"trainerRefreshToken\", responseJson.data.refreshToken);\r",
+									"postman.setEnvironmentVariable(\"trainerId\", responseJson.data.trainer._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\": \"trainer1\",\r\n    \"lastName\": \"1\",\r\n    \"email\": \"trainer1@gmail.com\",\r\n    \"password\": \"password\",\r\n    \"mobileNumber\": \"+9477636106713\",\r\n    \"address\": \"Colombo\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login trainer [public]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerAccessToken\", responseJson.data.accessToken);\r",
+									"postman.setEnvironmentVariable(\"trainerRefreshToken\", responseJson.data.refreshToken);\r",
+									"postman.setEnvironmentVariable(\"trainerId\", responseJson.data.trainer._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"trainer1@gmail.com\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login fitness guru [public]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"fitnessGuruAccessToken\", responseJson.data.accessToken);\r",
+									"postman.setEnvironmentVariable(\"fitnessGuruRefreshToken\", responseJson.data.refreshToken);\r",
+									"postman.setEnvironmentVariable(\"fitnessGuruId\", responseJson.data.trainer._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"fitness-guru@gmail.com\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4001/trainer/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4001",
+							"path": [
+								"trainer",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get trainer profile [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/trainer/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all trainers [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/trainer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "add-career-details [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "trainingFor",
+									"value": "MenAndWomen",
+									"type": "text"
+								},
+								{
+									"key": "yearsOfExperience",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/Users/ganesh/Downloads/download.jpeg"
+								},
+								{
+									"key": "socialLink",
+									"value": "socialLink",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer/add-career-details",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer",
+								"add-career-details"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "trainingFor",
+									"value": "MenAndWomen",
+									"type": "text"
+								},
+								{
+									"key": "yearsOfExperience",
+									"value": "11",
+									"type": "text"
+								},
+								{
+									"key": "socialLink",
+									"value": "socialLink1",
+									"type": "text"
+								},
+								{
+									"key": "trainerCertification",
+									"type": "file",
+									"src": "/Users/ganesh/Downloads/download.jpeg",
+									"disabled": true
+								},
+								{
+									"key": "portfolios",
+									"type": "file",
+									"src": "/Users/ganesh/Downloads/download.jpeg",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "upload-portfolios [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "trainingFor",
+									"value": "MenAndWomen",
+									"type": "text"
+								},
+								{
+									"key": "yearsOfExperience",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/Users/ganesh/Downloads/download.jpeg"
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/Users/ganesh/Downloads/download.jpeg"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer/upload-portfolios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer",
+								"upload-portfolios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete-portfolios [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fileKey\":\"trainer-portfolios/66bcb8649debdf74a6490fad/1726550585935-download.jpeg\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer/delete-portfolio",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer",
+								"delete-portfolio"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get assignable fitness guru [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/trainer/assignable-fitness-guru",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer",
+								"assignable-fitness-guru"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "upload-profile-image[trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/Sample.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer/upload-profile-image",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer",
+								"upload-profile-image"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Trainer Package",
+			"item": [
+				{
+					"name": "create [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Basic\",\r\n    \"trainingPeriod\": 3,\r\n    \"packageBrief\": \"packageBrief\",\r\n    \"price\": 3000\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer-package",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer-package"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Basic1\",\r\n    \"trainingPeriod\": 31,\r\n    \"packageBrief\": \"packageBrief1\",\r\n    \"price\": 30001\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer-package/66e81cdb20efba60db984e06",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer-package",
+								"66e81cdb20efba60db984e06"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Basic1\",\r\n    \"trainingPeriod\": 31,\r\n    \"packageBrief\": \"packageBrief1\",\r\n    \"price\": 30001\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer-package/66e8262c6ed8b57796906a9a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer-package",
+								"66e8262c6ed8b57796906a9a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get packages by trainer id [client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/trainer-package/66bcb8649debdf74a6490fad",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer-package",
+								"66bcb8649debdf74a6490fad"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Trainer Request",
+			"item": [
+				{
+					"name": "create [client] HOST",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "trainerId",
+									"value": "{{trainerId}}",
+									"type": "text"
+								},
+								{
+									"key": "occupation",
+									"value": "John Doe",
+									"type": "text"
+								},
+								{
+									"key": "fullName",
+									"value": "Fitness Trainer",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "Male",
+									"type": "text"
+								},
+								{
+									"key": "age",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "unit",
+									"value": "Metric",
+									"type": "text"
+								},
+								{
+									"key": "weight",
+									"value": "75",
+									"type": "text"
+								},
+								{
+									"key": "height",
+									"value": "180",
+									"type": "text"
+								},
+								{
+									"key": "workoutPlace",
+									"value": "Gym",
+									"type": "text"
+								},
+								{
+									"key": "homeEquipments",
+									"value": "Bench",
+									"type": "text"
+								},
+								{
+									"key": "isAnyFoodAllergies",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "foodAllergies",
+									"value": "Garlic",
+									"type": "text"
+								},
+								{
+									"key": "isAnyInjuries",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "injuries",
+									"value": "Right Knee",
+									"type": "text"
+								},
+								{
+									"key": "activityLevel",
+									"value": "Moderate",
+									"type": "text"
+								},
+								{
+									"key": "goal",
+									"value": "WeightGain",
+									"type": "text"
+								},
+								{
+									"key": "weeklyMealBudget",
+									"value": "100",
+									"type": "text"
+								},
+								{
+									"key": "isUseAnySupplements",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "supplements",
+									"value": "Protein powder",
+									"type": "text"
+								},
+								{
+									"key": "frontView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "backView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "sideView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download.png"
+								},
+								{
+									"key": "lowerBodyView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "homeEquipments",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download.png"
+								},
+								{
+									"key": "homeEquipments",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download.png"
+								},
+								{
+									"key": "isAnyPhysicalLimitations",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "isUsingAnyMedications",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "cardiovascular",
+									"value": "Light",
+									"type": "text"
+								},
+								{
+									"key": "oneSetPushUpCount",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "oneSetBodyWeightSquats",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "oneSetPullUps",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "canTouchToesKeepingLegsStraight",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "isPracticingAnyFlexibilityExercises",
+									"value": "false",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/trainer-request",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"trainer-request"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get requests [trainer] DEV",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data[0]._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/trainer-request",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"trainer-request"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create fitness guru request [client] HOST",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "occupation",
+									"value": "John Doe",
+									"type": "text"
+								},
+								{
+									"key": "fullName",
+									"value": "Fitness Trainer",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "Male",
+									"type": "text"
+								},
+								{
+									"key": "age",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "unit",
+									"value": "Metric",
+									"type": "text"
+								},
+								{
+									"key": "weight",
+									"value": "75",
+									"type": "text"
+								},
+								{
+									"key": "height",
+									"value": "180",
+									"type": "text"
+								},
+								{
+									"key": "workoutPlace",
+									"value": "Gym",
+									"type": "text"
+								},
+								{
+									"key": "homeEquipments",
+									"value": "Bench",
+									"type": "text"
+								},
+								{
+									"key": "isAnyFoodAllergies",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "foodAllergies",
+									"value": "Garlic",
+									"type": "text"
+								},
+								{
+									"key": "isAnyInjuries",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "injuries",
+									"value": "Right Knee",
+									"type": "text"
+								},
+								{
+									"key": "activityLevel",
+									"value": "Moderate",
+									"type": "text"
+								},
+								{
+									"key": "goal",
+									"value": "WeightGain",
+									"type": "text"
+								},
+								{
+									"key": "weeklyMealBudget",
+									"value": "100",
+									"type": "text"
+								},
+								{
+									"key": "isUseAnySupplements",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "supplements",
+									"value": "Protein powder",
+									"type": "text"
+								},
+								{
+									"key": "frontView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "backView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "sideView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "lowerBodyView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "homeEquipments",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download.png"
+								},
+								{
+									"key": "homeEquipments",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download.png"
+								},
+								{
+									"key": "isAnyPhysicalLimitations",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "isUsingAnyMedications",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "cardiovascular",
+									"value": "Poor",
+									"type": "text"
+								},
+								{
+									"key": "oneSetPushUpCount",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "oneSetBodyWeightSquats",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "oneSetPullUps",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "canTouchToesKeepingLegsStraight",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "isPracticingAnyFlexibilityExercises",
+									"value": "false",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://fitness-guru.onrender.com/trainer-request/fitness-guru",
+							"protocol": "https",
+							"host": [
+								"fitness-guru",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"trainer-request",
+								"fitness-guru"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create [client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "trainerId",
+									"value": "{{trainerId}}",
+									"type": "text"
+								},
+								{
+									"key": "occupation",
+									"value": "John Doe",
+									"type": "text"
+								},
+								{
+									"key": "fullName",
+									"value": "Fitness Trainer",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "Male",
+									"type": "text"
+								},
+								{
+									"key": "age",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "unit",
+									"value": "Metric",
+									"type": "text"
+								},
+								{
+									"key": "weight",
+									"value": "75",
+									"type": "text"
+								},
+								{
+									"key": "height",
+									"value": "180",
+									"type": "text"
+								},
+								{
+									"key": "workoutPlace",
+									"value": "Gym",
+									"type": "text"
+								},
+								{
+									"key": "homeEquipments",
+									"value": "Bench",
+									"type": "text"
+								},
+								{
+									"key": "isAnyFoodAllergies",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "foodAllergies",
+									"value": "Garlic",
+									"type": "text"
+								},
+								{
+									"key": "isAnyInjuries",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "injuries",
+									"value": "Right Knee",
+									"type": "text"
+								},
+								{
+									"key": "activityLevel",
+									"value": "Moderate",
+									"type": "text"
+								},
+								{
+									"key": "goal",
+									"value": "WeightGain",
+									"type": "text"
+								},
+								{
+									"key": "weeklyMealBudget",
+									"value": "100",
+									"type": "text"
+								},
+								{
+									"key": "isUseAnySupplements",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "supplements",
+									"value": "Protein powder",
+									"type": "text"
+								},
+								{
+									"key": "frontView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "backView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "sideView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "lowerBodyView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "homeEquipments",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "homeEquipments",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "isAnyPhysicalLimitations",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "isUsingAnyMedications",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "cardiovascular",
+									"value": "Poor",
+									"type": "text"
+								},
+								{
+									"key": "oneSetPushUpCount",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "oneSetBodyWeightSquats",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "oneSetPullUps",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "canTouchToesKeepingLegsStraight",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "isPracticingAnyFlexibilityExercises",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "physicalLimitations",
+									"value": "physicalLimitations",
+									"type": "text"
+								},
+								{
+									"key": "usingMedications",
+									"value": "usingMedications",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer-request",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer-request"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create fitness guru request [client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "occupation",
+									"value": "John Doe",
+									"type": "text"
+								},
+								{
+									"key": "fullName",
+									"value": "Fitness Trainer",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "Male",
+									"type": "text"
+								},
+								{
+									"key": "age",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "unit",
+									"value": "Metric",
+									"type": "text"
+								},
+								{
+									"key": "weight",
+									"value": "75",
+									"type": "text"
+								},
+								{
+									"key": "height",
+									"value": "180",
+									"type": "text"
+								},
+								{
+									"key": "workoutPlace",
+									"value": "Gym",
+									"type": "text"
+								},
+								{
+									"key": "homeEquipments",
+									"value": "Bench",
+									"type": "text"
+								},
+								{
+									"key": "isAnyFoodAllergies",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "foodAllergies",
+									"value": "Garlic",
+									"type": "text"
+								},
+								{
+									"key": "isAnyInjuries",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "injuries",
+									"value": "Right Knee",
+									"type": "text"
+								},
+								{
+									"key": "activityLevel",
+									"value": "Moderate",
+									"type": "text"
+								},
+								{
+									"key": "goal",
+									"value": "WeightGain",
+									"type": "text"
+								},
+								{
+									"key": "weeklyMealBudget",
+									"value": "100",
+									"type": "text"
+								},
+								{
+									"key": "isUseAnySupplements",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "supplements",
+									"value": "Protein powder",
+									"type": "text"
+								},
+								{
+									"key": "frontView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "backView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "sideView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "lowerBodyView",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "homeEquipments",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download.png"
+								},
+								{
+									"key": "homeEquipments",
+									"type": "file",
+									"src": "/C:/Users/ganes/Downloads/download-tiny.png"
+								},
+								{
+									"key": "isAnyPhysicalLimitations",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "isUsingAnyMedications",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "cardiovascular",
+									"value": "Poor",
+									"type": "text"
+								},
+								{
+									"key": "oneSetPushUpCount",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "oneSetBodyWeightSquats",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "oneSetPullUps",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "canTouchToesKeepingLegsStraight",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "isPracticingAnyFlexibilityExercises",
+									"value": "false",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4001/trainer-request/fitness-guru",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4001",
+							"path": [
+								"trainer-request",
+								"fitness-guru"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get requests [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data[0]._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4001/trainer-request?status=Approved",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4001",
+							"path": [
+								"trainer-request"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "Approved"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get requests [fitness-guru]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data[0]._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{fitnessGuruAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4001/trainer-request?status=Approved",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4001",
+							"path": [
+								"trainer-request"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "Approved"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get request [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/trainer-request/671d0d7eddf0e20180c2ec03",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer-request",
+								"671d0d7eddf0e20180c2ec03"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get fitness guru request [client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4001/trainer-request/fitness-guru-request",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4001",
+							"path": [
+								"trainer-request",
+								"fitness-guru-request"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get trainer request [client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4001/trainer-request/trainer-request/66bcb8649debdf74a6490fad",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4001",
+							"path": [
+								"trainer-request",
+								"trainer-request",
+								"66bcb8649debdf74a6490fad"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update request [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\": \"Pending\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4001/trainer-request/675f06c4ff5b57f1f1bb605e",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4001",
+							"path": [
+								"trainer-request",
+								"675f06c4ff5b57f1f1bb605e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update request [fitness-guru]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{fitnessGuruAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\": \"Pending\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4001/trainer-request/675f06c4ff5b57f1f1bb605e",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4001",
+							"path": [
+								"trainer-request",
+								"675f06c4ff5b57f1f1bb605e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "download-client-profile [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"requestId\": \"665c2ed9d5fcc0ec930e9d02\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer-request/download-client-profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer-request",
+								"download-client-profile"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Workout",
+			"item": [
+				{
+					"name": "create [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"type\": \"Default\",\r\n    // \"type\": \"SelfCreated\",\r\n    \"exerciseDays\": [\r\n        {\r\n            \"day\": 1,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 10,\r\n                    \"rest\": 60\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 12,\r\n                    \"rest\": 90\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"day\": 2,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 4,\r\n                    \"reps\": 8,\r\n                    \"rest\": 90\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 8,\r\n                    \"rest\": 120\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/workout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"66bc3205cdf663dbb7d52dda\",\r\n    \"exerciseDays\": [\r\n        {\r\n            \"day\": 1,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 10,\r\n                    \"rest\": 60\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 12,\r\n                    \"rest\": 90\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"day\": 2,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 4,\r\n                    \"reps\": 8,\r\n                    \"rest\": 90\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 8,\r\n                    \"rest\": 120\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/workout/by-trainer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"by-trainer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create for external clients [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"66f432a46cec9d7d5e51f635\",\r\n    \"exerciseDays\": [\r\n        {\r\n            \"day\": 1,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 10,\r\n                    \"rest\": 60\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 12,\r\n                    \"rest\": 90\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"day\": 2,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 4,\r\n                    \"reps\": 8,\r\n                    \"rest\": 90\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 8,\r\n                    \"rest\": 120\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/workout/by-trainer-for-external-clients",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"by-trainer-for-external-clients"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update for external clients [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"exerciseDays\": [\r\n        {\r\n            \"day\": 1,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 300,\r\n                    \"reps\": 10,\r\n                    \"rest\": 60\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 12,\r\n                    \"rest\": 90\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"day\": 2,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 4,\r\n                    \"reps\": 8,\r\n                    \"rest\": 90\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"66e7ff1c4325de729c364e2c\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 8,\r\n                    \"rest\": 120\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/workout/by-trainer-for-external-clients/66f432a46cec9d7d5e51f635",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"by-trainer-for-external-clients",
+								"66f432a46cec9d7d5e51f635"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create [fitness-guru]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{fitnessGuruAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"{{clientId}}\",\r\n    \"exerciseDays\": [\r\n        {\r\n            \"day\": 1,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 10,\r\n                    \"rest\": 60\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 12,\r\n                    \"rest\": 90\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"day\": 2,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 4,\r\n                    \"reps\": 8,\r\n                    \"rest\": 90\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 8,\r\n                    \"rest\": 120\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/workout/by-trainer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"by-trainer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"exerciseDays\": [\r\n        {\r\n            \"day\": 1,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 4,\r\n                    \"reps\": 10,\r\n                    \"rest\": 60\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 12,\r\n                    \"rest\": 90\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"day\": 2,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 8,\r\n                    \"rest\": 90\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 8,\r\n                    \"rest\": 120\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/workout/66487f5385042299dfe6c3ab",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"66487f5385042299dfe6c3ab"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"{{clientId}}\",\r\n    \"exerciseDays\": [\r\n        {\r\n            \"day\": 1,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 10,\r\n                    \"rest\": 60\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 12,\r\n                    \"rest\": 90\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"day\": 2,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 4,\r\n                    \"reps\": 8,\r\n                    \"rest\": 90\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 8,\r\n                    \"rest\": 120\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/workout/by-trainer/66486a9e5d6aac8cccb33c52",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"by-trainer",
+								"66486a9e5d6aac8cccb33c52"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update [fitness-guru]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{fitnessGuruAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientId\": \"{{clientId}}\",\r\n    \"exerciseDays\": [\r\n        {\r\n            \"day\": 1,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 10,\r\n                    \"rest\": 60\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 12,\r\n                    \"rest\": 90\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"day\": 2,\r\n            \"exercises\": [\r\n                {\r\n                    \"order\": 1,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 4,\r\n                    \"reps\": 8,\r\n                    \"rest\": 90\r\n                },\r\n                {\r\n                    \"order\": 2,\r\n                    \"exercise\": \"6648633a2e50311812000001\",\r\n                    \"sets\": 3,\r\n                    \"reps\": 8,\r\n                    \"rest\": 120\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/workout/by-trainer/66486aa25d6aac8cccb33c5c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"by-trainer",
+								"66486aa25d6aac8cccb33c5c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get client workout [trainer]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/workout/by-trainer/66bc3205cdf663dbb7d52dda",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"by-trainer",
+								"66bc3205cdf663dbb7d52dda"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get external client workout [public]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/workout/by-trainer-for-external-clients/66f432a46cec9d7d5e51f635",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"by-trainer-for-external-clients",
+								"66f432a46cec9d7d5e51f635"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all workouts [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/workout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all exercises [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/workout/exercises",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"exercises"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all default workouts [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/workout/default-workouts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"default-workouts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "download-client-workout [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"trainerRequestId\", responseJson.data._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"workoutId\": \"6664078d3fe0d2d9daf3e9d0\",\r\n    \"clientId\": \"665c2cca2ae59f60ba669f60\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/workout/download-client-workout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"workout",
+								"download-client-workout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "External client",
+			"item": [
+				{
+					"name": "add [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "John Doe",
+									"type": "text"
+								},
+								{
+									"key": "personalInfo[age]",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "personalInfo[weight]",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "personalInfo[height]",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "activityLevel",
+									"value": "Moderate",
+									"type": "text"
+								},
+								{
+									"key": "goal",
+									"value": "WeightGain",
+									"type": "text"
+								},
+								{
+									"key": "photo",
+									"type": "file",
+									"src": "/Users/ganesh/Downloads/download.jpeg"
+								},
+								{
+									"key": "gender",
+									"value": "Male",
+									"type": "text"
+								},
+								{
+									"key": "personalInfo[unit]",
+									"value": "Metric",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/external-client",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"external-client"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "John Doe1",
+									"type": "text"
+								},
+								{
+									"key": "personalInfo[age]",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "personalInfo[weight]",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "personalInfo[height]",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "activityLevel",
+									"value": "Moderate",
+									"type": "text"
+								},
+								{
+									"key": "goal",
+									"value": "WeightGain",
+									"type": "text"
+								},
+								{
+									"key": "photo",
+									"type": "file",
+									"src": "/Users/ganesh/Downloads/download.jpeg"
+								},
+								{
+									"key": "gender",
+									"value": "Male",
+									"type": "text"
+								},
+								{
+									"key": "personalInfo[unit]",
+									"value": "Metric",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/external-client/66f432a46cec9d7d5e51f635",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"external-client",
+								"66f432a46cec9d7d5e51f635"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"John Doe\",\r\n    \"age\": 30,\r\n    \"weight\": 75,\r\n    \"height\": 180,\r\n    \"activityLevel\": \"Moderate\",\r\n    \"goal\": \"WeightGain\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/external-client",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"external-client"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get one [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"John Doe\",\r\n    \"age\": 30,\r\n    \"weight\": 75,\r\n    \"height\": 180,\r\n    \"activityLevel\": \"Moderate\",\r\n    \"goal\": \"WeightGain\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/external-client/66f432a46cec9d7d5e51f635",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"external-client",
+								"66f432a46cec9d7d5e51f635"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Client Subscription Plan",
+			"item": [
+				{
+					"name": "get [client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"John Doe\",\r\n    \"age\": 30,\r\n    \"weight\": 75,\r\n    \"height\": 180,\r\n    \"activityLevel\": \"Moderate\",\r\n    \"goal\": \"WeightGain\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/client-subscription-plan",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"client-subscription-plan"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Trainer Subscription Plan",
+			"item": [
+				{
+					"name": "get [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"John Doe\",\r\n    \"age\": 30,\r\n    \"weight\": 75,\r\n    \"height\": 180,\r\n    \"activityLevel\": \"Moderate\",\r\n    \"goal\": \"WeightGain\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer-subscription-plan",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer-subscription-plan"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Client Subscription",
+			"item": [
+				{
+					"name": "create [client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"clientSubscriptionPlanId\": \"6648633a2e50311813000001\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/client-subscription",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"client-subscription"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Trainer Subscription",
+			"item": [
+				{
+					"name": "create [trainer]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"trainerSubscriptionPlanId\": \"6648633a2e50311813000003\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/trainer-subscription",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"trainer-subscription"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Log Workout",
+			"item": [
+				{
+					"name": "create [client]",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseJson = pm.response.json();\r",
+									"postman.setEnvironmentVariable(\"workoutId\", responseJson.data.workoutId);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"workoutId\": \"666407573fe0d2d9daf3e9c4\",\r\n    \"exerciseDay\": 1,\r\n    \"exerciseId\": \"6648633a2e50311812000001\",\r\n    \"logSets\": [\r\n        {\r\n            \"setNo\": 1,\r\n            \"unit\": \"Metric\",\r\n            \"totalWeight\": 65,\r\n            \"totalReps\": 24\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/log-workout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"log-workout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get log history by workout day exercise [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/log-workout/log-history-by-workout-day-exercise/?workoutId={{workoutId}}&exerciseDay=1&exerciseId=6648633a2e50311812000001",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"log-workout",
+								"log-history-by-workout-day-exercise",
+								""
+							],
+							"query": [
+								{
+									"key": "workoutId",
+									"value": "{{workoutId}}"
+								},
+								{
+									"key": "exerciseDay",
+									"value": "1"
+								},
+								{
+									"key": "exerciseId",
+									"value": "6648633a2e50311812000001"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get last week log analytics by workout day exercise [client]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clientAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/log-workout/last-week-analytics-by-workout-day-exercise/?workoutId={{workoutId}}&exerciseDay=1&exerciseId=6648633a2e50311812000001",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"log-workout",
+								"last-week-analytics-by-workout-day-exercise",
+								""
+							],
+							"query": [
+								{
+									"key": "workoutId",
+									"value": "{{workoutId}}"
+								},
+								{
+									"key": "exerciseDay",
+									"value": "1"
+								},
+								{
+									"key": "exerciseId",
+									"value": "6648633a2e50311812000001"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment",
+			"item": [
+				{
+					"name": "generate hash",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{trainerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/payment/generate-hash",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"payment",
+								"generate-hash"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "hello world",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4000/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
