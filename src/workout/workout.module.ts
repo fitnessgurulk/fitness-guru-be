@@ -38,9 +38,11 @@ import {
   ClientSubscriptionPlan,
   ClientSubscriptionPlanEntity,
 } from '../client-subscription-plan/entities/client-subscription-plan.entity';
+import { NotificationModule } from '../notification/notification.module';
 
 @Module({
   imports: [
+    NotificationModule,
     MongooseModule.forFeature([
       { name: Workout.name, schema: WorkoutEntity },
       { name: ExternalClientWorkout.name, schema: ExternalClientWorkoutEntity },

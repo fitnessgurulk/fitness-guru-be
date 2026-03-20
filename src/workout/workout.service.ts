@@ -17,6 +17,7 @@ import { UpdateWorkoutDto } from './dto/update-workout.dto';
 import { PdfService } from '../../lib/services/pdf-service/pdf.service';
 import { ExternalClientWorkout, ExternalClientWorkoutDocument } from './entities/external-client-workout.entity';
 import { ExternalClientService } from '../external-client/external-client.service';
+import { NotificationService } from '../notification/notification.service';
 
 @Injectable()
 export class WorkoutService {
@@ -33,6 +34,7 @@ export class WorkoutService {
     private defaultWorkoutModel: Model<DefaultWorkoutDocument>,
     private readonly pdfService: PdfService,
     private readonly externalClientService: ExternalClientService,
+    private readonly notificationService: NotificationService,
   ) {
   }
 
@@ -77,7 +79,27 @@ export class WorkoutService {
 
       const createdWorkout = new this.workoutModel(newWorkout);
 
-      return await createdWorkout.save();
+      const saved = await createdWorkout.save();
+
+      if (trainerId) {
+        try {
+          await this.notificationService.sendNotificationToUser({
+            userId: String(clientId).trim(),
+            title: 'New Workout Assigned',
+            body: 'You have been assigned a new workout plan. Check it out!',
+            data: {
+              type: 'workout_created',
+              workoutId: saved._id?.toString() ?? '',
+            },
+          });
+        } catch (err: any) {
+          this.logger.warn(
+            `Failed to send notification for workout creation: ${err?.message ?? err}`,
+          );
+        }
+      }
+
+      return saved;
 
     } catch (e) {
       this.logger.error(e);
@@ -112,6 +134,24 @@ export class WorkoutService {
 
       if (!result) {
         return Promise.reject(new BadRequestException('Workout not found!!!'));
+      }
+
+      if (trainerId) {
+        try {
+          await this.notificationService.sendNotificationToUser({
+            userId: String(clientId).trim(),
+            title: 'Workout Updated',
+            body: 'Your workout plan has been updated by your trainer. Check it out!',
+            data: {
+              type: 'workout_updated',
+              workoutId,
+            },
+          });
+        } catch (err: any) {
+          this.logger.warn(
+            `Failed to send notification for workout update: ${err?.message ?? err}`,
+          );
+        }
       }
 
       return result;

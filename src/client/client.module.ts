@@ -56,6 +56,7 @@ import {
     ClientSubscriptionService,
     ClientSubscriptionPlanService,
   ],
+  exports: [ClientService],
 })
 export class ClientModule {
 }

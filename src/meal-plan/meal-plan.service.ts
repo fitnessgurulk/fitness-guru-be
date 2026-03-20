@@ -17,6 +17,7 @@ import { PdfService } from '../../lib/services/pdf-service/pdf.service';
 import { ExternalClientService } from '../external-client/external-client.service';
 import { ExternalClientMealPlan, ExternalClientMealPlanDocument } from './entities/external-client-meal-plan.entity';
 import { MealPlanItem } from './entities/meal-plan-item.entity';
+import { NotificationService } from '../notification/notification.service';
 
 @Injectable()
 export class MealPlanService {
@@ -31,6 +32,7 @@ export class MealPlanService {
     private externalClientMealPlanModel: Model<ExternalClientMealPlanDocument>,
     private readonly pdfService: PdfService,
     private readonly externalClientService: ExternalClientService,
+    private readonly notificationService: NotificationService,
   ) {
   }
 
@@ -99,7 +101,27 @@ export class MealPlanService {
 
       const createdMealPlan = new this.mealPlanModel(newMealPlan);
 
-      return await createdMealPlan.save();
+      const saved = await createdMealPlan.save();
+
+      if (trainerId) {
+        try {
+          await this.notificationService.sendNotificationToUser({
+            userId: String(clientId).trim(),
+            title: 'New Meal Plan Assigned',
+            body: 'You have been assigned a new meal plan. Check it out!',
+            data: {
+              type: 'meal_plan_created',
+              mealPlanId: saved._id?.toString() ?? '',
+            },
+          });
+        } catch (err: any) {
+          this.logger.warn(
+            `Failed to send notification for meal plan creation: ${err?.message ?? err}`,
+          );
+        }
+      }
+
+      return saved;
 
     } catch (e) {
       this.logger.error(e);
@@ -314,6 +336,24 @@ export class MealPlanService {
 
       if (!result) {
         return Promise.reject(new BadRequestException('Meal plan not found!!!'));
+      }
+
+      if (trainerId) {
+        try {
+          await this.notificationService.sendNotificationToUser({
+            userId: String(clientId).trim(),
+            title: 'Meal Plan Updated',
+            body: 'Your meal plan has been updated by your trainer. Check it out!',
+            data: {
+              type: 'meal_plan_updated',
+              mealPlanId,
+            },
+          });
+        } catch (err: any) {
+          this.logger.warn(
+            `Failed to send notification for meal plan update: ${err?.message ?? err}`,
+          );
+        }
       }
 
       return result;
