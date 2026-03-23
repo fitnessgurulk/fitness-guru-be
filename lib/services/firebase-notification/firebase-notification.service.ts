@@ -14,6 +14,12 @@ export interface NotificationPayload {
 export class FirebaseNotificationService implements OnModuleInit {
   private readonly logger = new Logger(FirebaseNotificationService.name);
   private messaging: Messaging;
+  // Android 8+ notification channels control whether notifications make a heads-up popup.
+  // Make sure this matches the channel created in the mobile Android app.
+  private readonly androidChannelId = 'fitness-guru-notifications';
+  // Small icon shown in the Android system notification (FCM android.notification.icon).
+  // In Android RN projects this is usually one of the mipmap launcher icons.
+  private readonly androidSmallIcon = 'logo_white';
 
   constructor(private readonly configService: ConfigService) {}
 
@@ -131,8 +137,19 @@ export class FirebaseNotificationService implements OnModuleInit {
         ...(hasData ? { data: dataStrings } : {}),
         android: {
           priority: 'high' as const,
+          notification: {
+            channelId: this.androidChannelId,
+            // Small icon shown in the Android system notification.
+            // Must match a drawable/mipmap resource name without extension.
+            icon: this.androidSmallIcon,
+          },
         },
         apns: {
+          headers: {
+            'apns-priority': '10',
+            // Ensures iOS treats this as an alert-type push.
+            'apns-push-type': 'alert',
+          },
           payload: this.buildApnsPayload(badge),
         },
       };
@@ -178,8 +195,16 @@ export class FirebaseNotificationService implements OnModuleInit {
         ...(hasData ? { data: dataStrings } : {}),
         android: {
           priority: 'high' as const,
+          notification: {
+            channelId: this.androidChannelId,
+            icon: this.androidSmallIcon,
+          },
         },
         apns: {
+          headers: {
+            'apns-priority': '10',
+            'apns-push-type': 'alert',
+          },
           payload: this.buildApnsPayload(badge),
         },
       };
@@ -224,8 +249,16 @@ export class FirebaseNotificationService implements OnModuleInit {
         ...(hasData ? { data: dataStrings } : {}),
         android: {
           priority: 'high' as const,
+          notification: {
+            channelId: this.androidChannelId,
+            icon: this.androidSmallIcon,
+          },
         },
         apns: {
+          headers: {
+            'apns-priority': '10',
+            'apns-push-type': 'alert',
+          },
           payload: this.buildApnsPayload(badge),
         },
       };
@@ -292,6 +325,11 @@ export class FirebaseNotificationService implements OnModuleInit {
         tokens,
         // No `notification` field => no alert/banner; badge updates via APNS.
         apns: {
+          headers: {
+            // For silent badge updates triggered by `content-available`.
+            'apns-priority': '5',
+            'apns-push-type': 'background',
+          },
           payload: this.buildApnsPayload(badge, { silent: true }),
         },
         android: {

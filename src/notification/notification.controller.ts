@@ -11,6 +11,7 @@ import {
   Delete,
   Get,
   Query,
+  Param,
 } from '@nestjs/common';
 import { NotificationService } from './notification.service';
 import { RegisterDeviceTokenDto } from './dto/register-device-token.dto';
@@ -19,6 +20,7 @@ import { SendNotificationToDeviceDto } from './dto/send-notification-to-device.d
 import { SendNotificationToTopicDto } from './dto/send-notification-to-topic.dto';
 import { GetUsersWithTokensQueryDto } from './dto/get-users-with-tokens.dto';
 import { ListInAppNotificationsQueryDto } from './dto/list-in-app-notifications-query.dto';
+import { DeleteInAppNotificationParamDto } from './dto/delete-in-app-notification-param.dto';
 import { ErrorResponse } from '../../lib/responses/error.response';
 import { SuccessResponse } from '../../lib/responses/success.response';
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
@@ -212,6 +214,33 @@ export class NotificationController {
         HttpStatus.OK,
         result,
         'In-app notifications marked as read.',
+      );
+    } catch (err) {
+      ErrorResponse.sendErrorResponse(res, err);
+    }
+  }
+
+  @Delete('in-app/:notificationId')
+  @ApiResponse({ status: 200 })
+  @SetMetadata('roles', [Role.Client])
+  @UseGuards(AuthGuard, RoleAuthGuard)
+  async deleteInAppNotification(
+    @Req() req: UserRequest,
+    @Param() params: DeleteInAppNotificationParamDto,
+    @Res() res: Response,
+  ) {
+    try {
+      const userId = getMongoUserIdFromRequestUser(req.user);
+      const result = await this.notificationService.deleteInAppNotification(
+        userId,
+        params.notificationId,
+      );
+
+      SuccessResponse.sendSuccessResponse(
+        res,
+        HttpStatus.OK,
+        result,
+        'In-app notification deleted.',
       );
     } catch (err) {
       ErrorResponse.sendErrorResponse(res, err);

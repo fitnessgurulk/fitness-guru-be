@@ -189,6 +189,17 @@ export class NotificationService {
     return { updatedCount };
   }
 
+  async deleteInAppNotification(userId: string, notificationId: string) {
+    const uid = this.normalizeUserId(userId);
+    const result = await this.inAppNotificationModel.deleteOne({
+      userId: uid,
+      _id: notificationId,
+    });
+
+    const deletedCount = (result as any).deletedCount ?? 0;
+    return { deletedCount };
+  }
+
   async sendNotificationToDevice(
     deviceToken: string,
     title: string,
