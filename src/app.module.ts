@@ -21,6 +21,7 @@ import { ClientSubscriptionPlanModule } from './client-subscription-plan/client-
 import { TrainerSubscriptionPlanModule } from './trainer-subscription-plan/trainer-subscription-plan.module';
 import { PaymentModule } from './payment/payment.module';
 import { NotificationModule } from './notification/notification.module';
+import { TrainerPlanTemplateModule } from './trainer-plan-template/trainer-plan-template.module';
 import * as dotenv from 'dotenv';
 
 dotenv.config();
@@ -54,6 +55,7 @@ dotenv.config();
     TrainerSubscriptionPlanModule,
     PaymentModule,
     NotificationModule,
+    TrainerPlanTemplateModule,
   ],
   controllers: [AppController],
   providers: [
