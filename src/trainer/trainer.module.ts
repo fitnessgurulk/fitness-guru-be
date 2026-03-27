@@ -56,6 +56,9 @@ import {
     ClientSubscriptionService,
     ClientSubscriptionPlanService,
   ],
+  // Export so other modules (e.g. NotificationModule) can inject TrainerService
+  // into providers/guards that run in their module context.
+  exports: [TrainerService],
 })
 export class TrainerModule {
 }

@@ -93,6 +93,10 @@ export class Client {
 
   @Prop({ required: false })
   profileImageFileUrl: string;
+
+  @Prop({ required: false, type: [String], default: [] })
+  @ApiHideProperty()
+  deviceTokens: string[];
 }
 
 export const ClientEntity = SchemaFactory.createForClass(Client);

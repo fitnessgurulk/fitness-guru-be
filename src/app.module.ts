@@ -20,6 +20,7 @@ import { TrainerSubscriptionModule } from './trainer-subscription/trainer-subscr
 import { ClientSubscriptionPlanModule } from './client-subscription-plan/client-subscription-plan.module';
 import { TrainerSubscriptionPlanModule } from './trainer-subscription-plan/trainer-subscription-plan.module';
 import { PaymentModule } from './payment/payment.module';
+import { NotificationModule } from './notification/notification.module';
 import * as dotenv from 'dotenv';
 
 dotenv.config();
@@ -35,6 +36,7 @@ dotenv.config();
         JWT_VERIFICATION_ACCESS_TOKEN_EXPIRATION_TIME: Joi.string().required(),
         JWT_VERIFICATION_REFRESH_TOKEN_SECRET: Joi.string().required(),
         JWT_VERIFICATION_REFRESH_TOKEN_EXPIRATION_TIME: Joi.string().required(),
+        FIREBASE_SERVICE_ACCOUNT: Joi.string().optional(),
       }),
     }),
     ClientModule,
@@ -51,6 +53,7 @@ dotenv.config();
     ClientSubscriptionPlanModule,
     TrainerSubscriptionPlanModule,
     PaymentModule,
+    NotificationModule,
   ],
   controllers: [AppController],
   providers: [
@@ -58,6 +61,8 @@ dotenv.config();
     {
       provide: APP_PIPE,
       useValue: new ValidationPipe({
+        transform: true,
+        transformOptions: { enableImplicitConversion: true },
         forbidNonWhitelisted: true,
         whitelist: true,
       }),

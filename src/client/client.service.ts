@@ -247,4 +247,82 @@ export class ClientService {
       return Promise.reject(e);
     }
   }
+
+  async getAllClients() {
+    try {
+      const clients = await this.clientModel.find().exec();
+      return clients.map((client) => {
+        const clientJson = client.toJSON();
+        delete clientJson.password;
+        return clientJson;
+      });
+    } catch (e) {
+      this.logger.error(e);
+      return Promise.reject(e);
+    }
+  }
+
+  async registerDeviceToken(clientId: string, deviceToken: string) {
+    try {
+      const client = await this.clientModel.findById(clientId);
+      if (!client) {
+        return Promise.reject(new NotFoundException('Client not found'));
+      }
+
+      // Add token if it doesn't exist
+      if (!client.deviceTokens || !client.deviceTokens.includes(deviceToken)) {
+        await this.clientModel.findByIdAndUpdate(clientId, {
+          $addToSet: { deviceTokens: deviceToken },
+        });
+      }
+
+      return { success: true };
+    } catch (e) {
+      this.logger.error(e);
+      return Promise.reject(e);
+    }
+  }
+
+  async removeDeviceToken(clientId: string, deviceToken: string) {
+    try {
+      await this.clientModel.findByIdAndUpdate(clientId, {
+        $pull: { deviceTokens: deviceToken },
+      });
+      return { success: true };
+    } catch (e) {
+      this.logger.error(e);
+      return Promise.reject(e);
+    }
+  }
+
+  async getDeviceTokens(clientId: string): Promise<string[]> {
+    try {
+      const client = await this.clientModel.findById(clientId);
+      if (!client) {
+        return Promise.reject(new NotFoundException('Client not found'));
+      }
+      return client.deviceTokens || [];
+    } catch (e) {
+      this.logger.error(e);
+      return Promise.reject(e);
+    }
+  }
+
+  async getClientIdByDeviceToken(deviceToken: string): Promise<string | null> {
+    const token = String(deviceToken ?? '').trim();
+    if (!token) return null;
+
+    try {
+      const client = await this.clientModel
+        .findOne({ deviceTokens: token })
+        .select({ _id: 1 })
+        .lean()
+        .exec();
+
+      return client?._id ? String(client._id).trim() : null;
+    } catch (e) {
+      this.logger.error(`getClientIdByDeviceToken failed for token`, e);
+      return null;
+    }
+  }
 }
