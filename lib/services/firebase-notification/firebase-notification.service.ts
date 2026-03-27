@@ -128,7 +128,12 @@ export class FirebaseNotificationService implements OnModuleInit {
         throw new Error('Firebase Admin not initialized. Check FIREBASE_SERVICE_ACCOUNT configuration.');
       }
 
-      const dataStrings = payload.data ? this.convertDataToString(payload.data) : undefined;
+      // iOS background handlers (setBackgroundMessageHandler) are most reliable
+      // when the FCM message includes a `data` payload.
+      // If caller didn't pass data, we still add a tiny marker.
+      const dataStrings = payload.data
+        ? this.convertDataToString(payload.data)
+        : { _inapp_push: '1' };
       const hasData = dataStrings && Object.keys(dataStrings).length > 0;
 
       const message: admin.messaging.Message = {
@@ -186,7 +191,9 @@ export class FirebaseNotificationService implements OnModuleInit {
       }
 
       const tokens = deviceTokens.map((t) => String(t).trim()).filter(Boolean);
-      const dataStrings = payload.data ? this.convertDataToString(payload.data) : undefined;
+      const dataStrings = payload.data
+        ? this.convertDataToString(payload.data)
+        : { _inapp_push: '1' };
       const hasData = dataStrings && Object.keys(dataStrings).length > 0;
 
       const message: admin.messaging.MulticastMessage = {
@@ -240,7 +247,9 @@ export class FirebaseNotificationService implements OnModuleInit {
         throw new Error('Firebase Admin not initialized. Check FIREBASE_SERVICE_ACCOUNT configuration.');
       }
 
-      const dataStrings = payload.data ? this.convertDataToString(payload.data) : undefined;
+      const dataStrings = payload.data
+        ? this.convertDataToString(payload.data)
+        : { _inapp_push: '1' };
       const hasData = dataStrings && Object.keys(dataStrings).length > 0;
 
       const message: admin.messaging.Message = {
