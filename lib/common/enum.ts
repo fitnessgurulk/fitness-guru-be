@@ -100,3 +100,8 @@ export enum TrainerRequestType {
   FitnessGuru = 'FitnessGuru',
   Trainer = 'Trainer',
 }
+
+export enum ScheduleRequestType {
+  Workout = 'Workout',
+  Meal = 'Meal',
+}

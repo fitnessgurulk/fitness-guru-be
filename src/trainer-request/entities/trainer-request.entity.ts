@@ -90,6 +90,9 @@ export class TrainerRequest {
   @Prop({ required: true, enum: Object.values(WorkoutPlace) })
   readonly workoutPlace: WorkoutPlace;
 
+  @Prop({ required: false, min: 1, max: 6 })
+  readonly workoutDaysPerWeek: number;
+
   @Prop()
   readonly homeEquipments: string;
 

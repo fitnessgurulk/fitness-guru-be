@@ -6,6 +6,10 @@ import {
   TrainerRequest,
   TrainerRequestEntity,
 } from './entities/trainer-request.entity';
+import {
+  ScheduleReRequest,
+  ScheduleReRequestEntity,
+} from './entities/schedule-re-request.entity';
 import { JwtUtilityService } from '../../lib/services/jwt/jwt-utility.service';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
@@ -36,6 +40,8 @@ import {
 } from '../client-subscription-plan/entities/client-subscription-plan.entity';
 import { ClientSubscriptionService } from '../client-subscription/client-subscription.service';
 import { ClientSubscriptionPlanService } from '../client-subscription-plan/client-subscription-plan.service';
+import { MealPlan, MealPlanEntity } from '../meal-plan/entities/meal-plan.entity';
+import { Workout, WorkoutEntity } from '../workout/entities/workout.entity';
 
 @Module({
   imports: [
@@ -47,6 +53,9 @@ import { ClientSubscriptionPlanService } from '../client-subscription-plan/clien
       { name: TrainerSubscriptionPlan.name, schema: TrainerSubscriptionPlanEntity },
       { name: ClientSubscription.name, schema: ClientSubscriptionEntity },
       { name: ClientSubscriptionPlan.name, schema: ClientSubscriptionPlanEntity },
+      { name: ScheduleReRequest.name, schema: ScheduleReRequestEntity },
+      { name: MealPlan.name, schema: MealPlanEntity },
+      { name: Workout.name, schema: WorkoutEntity },
     ]),
   ],
   controllers: [TrainerRequestController],

@@ -1,9 +1,13 @@
 import {
   IsBoolean,
   IsEnum,
+  IsInt,
   IsNotEmpty,
   IsNumber,
+  IsOptional,
   IsString,
+  Max,
+  Min,
   ValidateIf,
 } from 'class-validator';
 import { Transform } from 'class-transformer';
@@ -51,6 +55,13 @@ export class CreateFitnessGuruRequestDto {
   @IsNotEmpty()
   @IsEnum(WorkoutPlace)
   readonly workoutPlace: WorkoutPlace;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(6)
+  @Transform(({ value }) => Number(value))
+  readonly workoutDaysPerWeek: number;
 
   @IsNotEmpty()
   @IsString()

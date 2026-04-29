@@ -34,6 +34,8 @@ import { ClientProfileDownloadRequestDto } from './dto/client-profile-download.r
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { GetTrainerRequestsQueryParamDto } from './dto/get-trainer-requests-query-param.dto';
 import { UpdateTrainerRequestDto } from './dto/update-trainer-guru-request.dto';
+import { CreateWorkoutScheduleRequestDto } from './dto/create-workout-schedule-request.dto';
+import { CreateMealScheduleRequestDto } from './dto/create-meal-schedule-request.dto';
 
 @ApiTags('Trainer Request')
 @ApiBearerAuth()
@@ -327,6 +329,108 @@ export class TrainerRequestController {
         HttpStatus.OK,
         result,
         'Trainer requests retrieved successfully.',
+      );
+    } catch (err) {
+      ErrorResponse.sendErrorResponse(res, err);
+    }
+  }
+
+  @Get('/schedule-re-request/eligibility')
+  @SetMetadata('roles', [Role.Client])
+  @UseGuards(AuthGuard, RoleAuthGuard)
+  async getScheduleReRequestEligibility(
+    @Req() req: UserRequest,
+    @Res() res: Response,
+  ) {
+    try {
+      const clientId = req.user._id;
+      const result = await this.trainerRequestService.getScheduleReRequestEligibility(clientId);
+      SuccessResponse.sendSuccessResponse(
+        res,
+        HttpStatus.OK,
+        result,
+        'Schedule re-request eligibility retrieved successfully.',
+      );
+    } catch (err) {
+      ErrorResponse.sendErrorResponse(res, err);
+    }
+  }
+
+  @Post('/schedule-re-request/workout')
+  @SetMetadata('roles', [Role.Client])
+  @UseGuards(AuthGuard, RoleAuthGuard)
+  @UseInterceptors(
+    FileFieldsInterceptor([
+      { name: 'frontView', maxCount: 1 },
+      { name: 'backView', maxCount: 1 },
+      { name: 'sideView', maxCount: 1 },
+      { name: 'lowerBodyView', maxCount: 1 },
+    ]),
+  )
+  async createWorkoutScheduleReRequest(
+    @Req() req: UserRequest,
+    @Body() dto: CreateWorkoutScheduleRequestDto,
+    @UploadedFiles() files: {
+      frontView: Express.Multer.File[];
+      backView: Express.Multer.File[];
+      sideView: Express.Multer.File[];
+      lowerBodyView: Express.Multer.File[];
+    },
+    @Res() res: Response,
+  ) {
+    try {
+      const requiredFiles = ['frontView', 'backView', 'sideView', 'lowerBodyView'];
+      const missingFiles = requiredFiles.filter(file => !files[file]);
+
+      if (missingFiles.length > 0) {
+        throw new BadRequestException({
+          message: `Missing required files: ${missingFiles.join(', ')}`,
+          statusCode: HttpStatus.BAD_REQUEST,
+        });
+      }
+
+      const clientId = req.user._id;
+      const result = await this.trainerRequestService.createWorkoutScheduleReRequest(
+        clientId,
+        dto.workoutDaysPerWeek,
+        files.frontView,
+        files.backView,
+        files.sideView,
+        files.lowerBodyView,
+      );
+      SuccessResponse.sendSuccessResponse(
+        res,
+        HttpStatus.CREATED,
+        result,
+        'Workout schedule re-request created successfully.',
+      );
+    } catch (err) {
+      ErrorResponse.sendErrorResponse(res, err);
+    }
+  }
+
+  @Post('/schedule-re-request/meal')
+  @SetMetadata('roles', [Role.Client])
+  @UseGuards(AuthGuard, RoleAuthGuard)
+  async createMealScheduleReRequest(
+    @Req() req: UserRequest,
+    @Body() dto: CreateMealScheduleRequestDto,
+    @Res() res: Response,
+  ) {
+    try {
+      const clientId = req.user._id;
+      const result = await this.trainerRequestService.createMealScheduleReRequest(
+        clientId,
+        dto.goal,
+        dto.age,
+        dto.weight,
+        dto.height,
+      );
+      SuccessResponse.sendSuccessResponse(
+        res,
+        HttpStatus.CREATED,
+        result,
+        'Meal schedule re-request created successfully.',
       );
     } catch (err) {
       ErrorResponse.sendErrorResponse(res, err);
